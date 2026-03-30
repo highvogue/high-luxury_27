@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>HIGH LUXURY</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+
+body{
+background:white;
+color:black;
+}
+
+/* NAVBAR */
+
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px;
+border-bottom:1px solid #ddd;
+}
+
+.logo{
+font-size:22px;
+font-weight:bold;
+}
+
+nav ul{
+display:flex;
+gap:30px;
+list-style:none;
+}
+
+nav a{
+text-decoration:none;
+color:black;
+}
+
+/* HERO */
+
+.hero{
+    height:80vh;
+    background:url("images/track\ 3.png");
+    background-size: cover;
+    display:flex;
+    align-items: center;
+    justify-content:center;
+    text-align:center;
+    color:white;
+}
+
+.hero h1{
+font-size:40px;
+}
+
+.hero button{
+margin-top:20px;
+padding:12px 30px;
+border:none;
+background:white;
+color:black;
+cursor:pointer;
+}
+
+/* PRODUCTS */
+
+.products{
+padding:60px;
+text-align:center;
+}
+
+.product-container{
+display:flex;
+gap:40px;
+justify-content:center;
+flex-wrap:wrap;
+margin-top:40px;
+}
+
+.product{
+border:1px solid #eee;
+padding:20px;
+width:250px;
+}
+
+.product img{
+width:100%;
+}
+
+/* CART CONTROLS */
+
+.cart-controls{
+margin-top:10px;
+}
+
+.add-btn{
+padding:10px 20px;
+border:none;
+background:black;
+color:white;
+cursor:pointer;
+}
+
+.quantity-controls{
+display:none;
+align-items:center;
+gap:10px;
+justify-content:center;
+}
+
+.quantity-controls button{
+padding:6px 14px;
+border:none;
+background:black;
+color:white;
+cursor:pointer;
+font-size:16px;
+}
+
+.number{
+font-weight:bold;
+font-size:16px;
+}
+
+/* ABOUT */
+
+.about{
+padding:60px;
+text-align:center;
+background:#f5f5f5;
+}
+
+/* FOOTER */
+
+footer{
+background:black;
+color:white;
+padding:40px;
+}
+
+.footer-container{
+display:flex;
+justify-content:space-around;
+flex-wrap:wrap;
+}
+
+/* FLOATING SOCIAL ICONS */
+
+.social-icons{
+position:fixed;
+right:20px;
+bottom:40px;
+display:flex;
+flex-direction:column;
+gap:15px;
+z-index:1000;
+}
+
+.social-icons a{
+width:50px;
+height:50px;
+display:flex;
+align-items:center;
+justify-content:center;
+border-radius:50%;
+color:white;
+font-size:22px;
+text-decoration:none;
+box-shadow:0 4px 10px rgba(0,0,0,0.2);
+transition:0.3s;
+}
+
+/* WhatsApp */
+.whatsapp{
+background:#25D366;
+}
+
+/* Instagram */
+.instagram{
+background:linear-gradient(45deg, #f09433, #dc2743, #cc2366, #bc1888);
+}
+
+/* Hover effect */
+.social-icons a:hover{
+transform:scale(1.1);
+}
+
+
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header class="navbar">
+
+<div class="logo">HIGH LUXURY</div>
+
+<nav>
+<ul>
+<li><a href="#">Home</a></li>
+<li><a href="product.html">Products</a></li>
+<li><a href="#">Collection</a></li>
+<li><a href="contact.html">Contact</a></li>
+</ul>
+</nav>
+
+<div>
+<a href="explore.html">🛒</a>
+</div>
+
+</header>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div>
+
+<h1>NEW HIGH LUXURY COLLECTION</h1>
+
+<p>Fashion that defines luxury and individuality</p>
+
+<a href="explore.html"><button>Explore Now</button></a>
+
+</div>
+
+</section>
+
+
+<!-- PRODUCTS -->
+
+<section class="products">
+
+<h2>Explore Our Products</h2>
+
+<div class="product-container">
+
+
+<!-- PRODUCT 1 -->
+
+<div class="product">
+
+    <a href="track.html"><img src="images/file_0000000086c472468189f01ac6f2be53.png"></a>
+
+<h3>HL track</h3>
+
+<p>₦45,000</p>
+
+<div class="cart-controls">
+
+    <a href="track.html"><button class="add-btn">click image</button></a>
+
+<div class="quantity-controls">
+
+<button class="minus">-</button>
+<span class="number">1</span>
+<button class="plus">+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- PRODUCT 2 -->
+
+<div class="product">
+
+<a href="roundneck.html"><img src="images/file_00000000e0f0722f937e31b2300e6919.png"></a>
+
+<h3>Stone-wash Roundneck</h3>
+
+<p>₦30,000</p>
+
+<div class="cart-controls">
+
+<a href="roundneck.html"><button class="add-btn">click image</button></a>
+
+<div class="quantity-controls">
+
+<button class="minus">-</button>
+<span class="number">1</span>
+<button class="plus">+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- PRODUCT 3 -->
+
+<div class="product">
+
+<a href="shirt.html"><img src="images/file_0000000008c47243a4781cbcc4015472.png"></a>
+
+<h3>HL Premium Shirt</h3>
+
+<p>₦30,000</p>
+
+<div class="cart-controls">
+
+<a href="shirt.html"><button class="add-btn">click image</button>
+</a>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ABOUT -->
+
+<section class="about">
+
+<h2>About High Luxury</h2>
+
+<p>
+
+High Luxury is a fashion brand built on creativity,
+style and individuality. Our clothing represents
+confidence and premium lifestyle.
+
+</p>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+<div class="footer-container">
+
+<div>
+
+<h3>High Luxury</h3>
+<p>Luxury fashion for the bold.</p>
+
+</div>
+
+<div>
+
+<h4>Links</h4>
+
+<p>Home</p>
+<p>Products</p>
+<p>Collections</p>
+
+</div>
+
+<div>
+
+<h4>Contact</h4>
+
+<p>+234 912 327 0575</p>
+<p>highluxury@gmail.com</p>
+
+</div>
+
+</div>
+
+</footer>
+
+
+<script>
+
+const addButtons = document.querySelectorAll(".add-btn");
+
+addButtons.forEach(button => {
+
+button.addEventListener("click", function(){
+
+button.style.display="none";
+
+const controls = button.nextElementSibling;
+
+controls.style.display="flex";
+
+});
+
+});
+
+
+const plusButtons = document.querySelectorAll(".plus");
+const minusButtons = document.querySelectorAll(".minus");
+
+
+plusButtons.forEach(btn => {
+
+btn.addEventListener("click", function(){
+
+let number = this.parentElement.querySelector(".number");
+
+number.innerText = parseInt(number.innerText) + 1;
+
+});
+
+});
+
+
+minusButtons.forEach(btn => {
+
+btn.addEventListener("click", function(){
+
+let number = this.parentElement.querySelector(".number");
+
+let count = parseInt(number.innerText);
+
+if(count > 1){
+
+number.innerText = count - 1;
+
+}
+
+});
+
+});
+
+</script>
+
+</body>
+<!-- FLOATING SOCIAL ICONS -->
+<div class="social-icons">
+
+    <a class="whatsapp" href="https://wa.me/2349123270575">
+        <svg viewBox="0 0 32 32">
+          <path fill="white" d="M16 3C9.4 3 4 8.4 4 15c0 2.6.8 5 2.3 7L5 29l7-1.8c1.9 1 4 1.6 6.3 1.6 6.6 0 12-5.4 12-12S22.6 3 16 3z"/>
+        </svg>
+      </a>
+    
+    <a href="https://instagram.com/YOUR_INSTAGRAM_USERNAME" target="_blank" class="instagram">
+    
+    </a>
+    
+    </div>
+    
+</html>

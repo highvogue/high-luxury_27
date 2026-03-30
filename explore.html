@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Explore High Luxury</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+
+body{
+background:white;
+color:black;
+}
+
+/* NAVBAR */
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px;
+border-bottom:1px solid #ddd;
+}
+
+.logo{
+font-size:22px;
+font-weight:bold;
+}
+
+nav ul{
+display:flex;
+gap:30px;
+list-style:none;
+}
+
+nav a{
+text-decoration:none;
+color:black;
+}
+
+/* HERO/BANNER */
+.hero{
+height:40vh;
+background:#111;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+color:white;
+}
+
+.hero h1{
+font-size:36px;
+}
+
+/* PRODUCTS GRID */
+.products{
+padding:60px;
+text-align:center;
+}
+
+.product-container{
+display:flex;
+gap:40px;
+justify-content:center;
+flex-wrap:wrap;
+margin-top:40px;
+}
+
+.product{
+border:1px solid #eee;
+padding:20px;
+width:250px;
+text-align:center;
+}
+
+.product img{
+width:100%;
+cursor:pointer;
+}
+
+/* CART CONTROLS */
+.cart-controls{
+margin-top:10px;
+}
+
+.add-btn{
+padding:10px 20px;
+border:none;
+background:black;
+color:white;
+cursor:pointer;
+}
+
+.quantity-controls{
+display:none;
+align-items:center;
+gap:10px;
+justify-content:center;
+}
+
+.quantity-controls button{
+padding:6px 14px;
+border:none;
+background:black;
+color:white;
+cursor:pointer;
+font-size:16px;
+}
+
+.number{
+font-weight:bold;
+font-size:16px;
+}
+
+/* FOOTER */
+footer{
+background:black;
+color:white;
+padding:40px;
+text-align:center;
+}
+</style>
+
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+<div class="logo">HIGH LUXURY</div>
+<nav>
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="explore.html">Products</a></li>
+<li><a href="#">Collection</a></li>
+<li><a href="#">Contact</a></li>
+</ul>
+</nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+<h1>Explore Our Collection</h1>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products">
+<h2>All Products</h2>
+<div class="product-container" id="product-container">
+<!-- Products will be generated dynamically here -->
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+<p>&copy; 2026 High Luxury. All rights reserved.</p>
+</footer>
+
+<script>
+// 🔹 Define your products in an array
+const products = [
+  {
+    name: "HL Premium Roundneck",
+    price: "₦25,000",
+    img: "images/luxury.png",
+    link: "roundneck 2.html"
+  },
+  {
+    name: "HL Mesh jersey",
+    price: "₦32,000",
+    img: "images/jersey.png",
+    link: "jersey.html"
+  },
+  {
+    name: "HL Leather Jacket",
+    price: "₦120,000",
+    img: "https://via.placeholder.com/250",
+    link: "jacket.html"
+  },
+  {
+    name: "HL cap,                                                                                                                                                                                                                                       ",
+    price: "₦150,000",
+    img: "https://via.placeholder.com/250",
+    link: "sneakers.html"
+  },
+  {
+    name: "HL Classic headwarmer",
+    price: "₦7,000",
+    img: "https://via.placeholder.com/250",
+    link: "cap.html"
+  },
+  {
+    name: "HL Designer Jeans",
+    price: "₦95,000",
+    img: "https://via.placeholder.com/250",
+    link: "jeans.html"
+  }
+];
+
+// 🔹 Generate product cards dynamically
+const container = document.getElementById("product-container");
+
+products.forEach(product => {
+  const card = document.createElement("div");
+  card.classList.add("product");
+  
+  card.innerHTML = `
+    <a href="${product.link}">
+      <img src="${product.img}" alt="${product.name}">
+    </a>
+    <h3>${product.name}</h3>
+    <p>${product.price}</p>
+    <div class="cart-controls">
+      <button class="add-btn">Add to Cart</button>
+      <div class="quantity-controls">
+        <button class="minus">-</button>
+        <span class="number">1</span>
+        <button class="plus">+</button>
+      </div>
+    </div>
+  `;
+  
+  container.appendChild(card);
+});
+
+// 🔹 Cart functionality
+const addButtons = document.querySelectorAll(".add-btn");
+
+addButtons.forEach(button => {
+  button.addEventListener("click", function(){
+    button.style.display="none";
+    const controls = button.nextElementSibling;
+    controls.style.display="flex";
+  });
+});
+
+const plusButtons = document.querySelectorAll(".plus");
+const minusButtons = document.querySelectorAll(".minus");
+
+plusButtons.forEach(btn => {
+  btn.addEventListener("click", function(){
+    let number = this.parentElement.querySelector(".number");
+    number.innerText = parseInt(number.innerText) + 1;
+  });
+});
+
+minusButtons.forEach(btn => {
+  btn.addEventListener("click", function(){
+    let number = this.parentElement.querySelector(".number");
+    let count = parseInt(number.innerText);
+    if(count > 1){
+      number.innerText = count - 1;
+    }
+  });
+});
+</script>
+
+</body>
+</html>

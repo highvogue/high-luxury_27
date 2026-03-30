@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>High Luxury Product</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+
+body{
+padding:40px;
+}
+
+/* NAVBAR */
+
+.navbar{
+display:flex;
+justify-content:space-between;
+margin-bottom:40px;
+}
+
+.logo{
+font-size:22px;
+font-weight:bold;
+}
+
+/* LAYOUT */
+
+.container{
+display:flex;
+gap:50px;
+flex-wrap:wrap;
+}
+
+/* IMAGE SECTION */
+
+.image-section{
+display:flex;
+gap:15px;
+}
+
+.thumbnails{
+display:flex;
+flex-direction:column;
+gap:10px;
+}
+
+.thumbnails img{
+width:70px;
+cursor:pointer;
+border:1px solid #ddd;
+}
+
+.main-image img{
+width:350px;
+}
+
+/* DETAILS */
+
+.details{
+max-width:400px;
+}
+
+.details h2{
+margin-bottom:10px;
+}
+
+.price{
+font-size:20px;
+margin-bottom:15px;
+}
+
+/* SIZE */
+
+.sizes span{
+display:inline-block;
+border:1px solid black;
+padding:8px 12px;
+margin-right:10px;
+cursor:pointer;
+}
+
+.sizes .active{
+background:black;
+color:white;
+}
+
+/* COLORS */
+
+.colors span{
+display:inline-block;
+width:25px;
+height:25px;
+border-radius:50%;
+margin-right:10px;
+cursor:pointer;
+border:2px solid #ddd;
+}
+
+.colors .active{
+border:2px solid black;
+}
+
+/* CART */
+
+.add-btn{
+margin-top:20px;
+padding:12px 25px;
+border:none;
+background:black;
+color:white;
+cursor:pointer;
+}
+
+.quantity-controls{
+display:none;
+align-items:center;
+gap:10px;
+margin-top:15px;
+}
+
+.quantity-controls button{
+padding:6px 14px;
+border:none;
+background:black;
+color:white;
+cursor:pointer;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+<div class="logo">HIGH LUXURY</div>
+<a href="index.html">← Back</a>
+</div>
+
+<div class="container">
+
+<!-- IMAGE SECTION -->
+<div class="image-section">
+
+<div class="thumbnails">
+<img src="images/file_0000000032dc7243b92ee8f1ffe1cb54_1.png" onclick="changeImage(this)">
+<img src="images/file_000000006fc47246a69605ac77ecd5c2.png" onclick="changeImage(this)">
+<img src="images/file_0000000086c472468189f01ac6f2be53.png" onclick="changeImage(this)">
+</div>
+
+<div class="main-image">
+<img id="mainImage" src="images/file_0000000086c472468189f01ac6f2be53.png">
+</div>
+
+</div>
+
+<!-- DETAILS -->
+<div class="details">
+
+<h2 id="product-name">HL premium track</h2>
+
+<p class="price" id="product-price">₦45,000</p>
+
+<p>
+Premium High Luxury wear designed for comfort and elite fashion style.
+</p>
+
+<!-- SIZE -->
+<h4>Select Size</h4>
+<div class="sizes">
+<span onclick="selectSize(this)">S</span>
+<span onclick="selectSize(this)">M</span>
+<span onclick="selectSize(this)">L</span>
+<span onclick="selectSize(this)">XL</span>
+</div>
+
+<!-- COLOR -->
+<h4 style="margin-top:15px;">Select Color</h4>
+<div class="colors">
+<span style="background:black" onclick="selectColor(this)"></span>
+<span style="background:blueviolet" onclick="selectColor(this)"></span>
+<span style="background:green" onclick="selectColor(this)"></span>
+</div>
+
+<!-- CART -->
+<button class="add-btn">Add to Cart</button>
+<a href="https://wa.me/2349123270575?text=Hello%20I%20want%20to%20order%20High%20Luxury%20product" target="_blank">
+    <button class="add-btn">Order</button>
+    </a>
+    
+    
+
+<div class="quantity-controls">
+<button class="minus">-</button>
+<span class="number">1</span>
+<button class="plus">+</button>
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+// IMAGE SWITCH
+function changeImage(img){
+document.getElementById("mainImage").src = img.src;
+}
+
+// SIZE SELECT
+function selectSize(el){
+document.querySelectorAll(".sizes span").forEach(s => s.classList.remove("active"));
+el.classList.add("active");
+}
+
+// COLOR SELECT
+function selectColor(el){
+document.querySelectorAll(".colors span").forEach(c => c.classList.remove("active"));
+el.classList.add("active");
+}
+
+// CART
+const addBtn = document.querySelector(".add-btn");
+const controls = document.querySelector(".quantity-controls");
+
+addBtn.addEventListener("click", () => {
+addBtn.style.display="none";
+controls.style.display="flex";
+});
+
+const plus = document.querySelector(".plus");
+const minus = document.querySelector(".minus");
+const number = document.querySelector(".number");
+
+plus.addEventListener("click", () => {
+number.innerText = parseInt(number.innerText) + 1;
+});
+
+minus.addEventListener("click", () => {
+let count = parseInt(number.innerText);
+if(count > 1){
+number.innerText = count - 1;
+}
+});
+
+</script>
+
+</body>
+</html>
